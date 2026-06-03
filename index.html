@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <!-- إجبار المتصفح على عرض الصفحة كـ Desktop عن طريق تحديد عرض ثابت للمشاهدة -->
+    <meta name="viewport" content="width=1200">
+    <title>مركز عروض المصارعة - Wrestling Hub (Desktop View)</title>
+    <!-- استدعاء خط Cairo المميز للتصميم الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تعريف المتغيرات للألوان */
+        :root[data-theme="dark"] {
+            --bg-body: #0a0a0c;
+            --bg-container: #111115;
+            --bg-card: #181820;
+            --bg-card-hover: #22222c;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #272732;
+            --accent-raw: #ef4444; 
+            --accent-sd: #3b82f6;  
+            --accent-purple: #a855f7;
+            --accent-orange: #f97316;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --btn-bg: #272732;
+            --bar-bg: #1a1a24;
+        }
+
+        :root[data-theme="light"] {
+            --bg-body: #f3f4f6;
+            --bg-container: #ffffff;
+            --bg-card: #f9fafb;
+            --bg-card-hover: #f3f4f6;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-raw: #dc2626;
+            --accent-sd: #2563eb;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #ea580c;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --btn-bg: #e5e7eb;
+            --bar-bg: #eef2f6;
+        }
+
+        /* الإعدادات العامة للملف - تثبيت أبعاد الديسكتوب */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 30px 0;
+            display: flex;
+            justify-content: center;
+            min-width: 1250px; 
+            overflow-x: auto;
+        }
+
+        .container {
+            width: 1200px;
+            max-width: 1200px;
+            background-color: var(--bg-container);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        /* الهيدر وأزرار التحكم */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo-area h1 {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--accent-raw), var(--accent-sd));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-area p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--btn-bg);
+            border: none;
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* شريط الوقت والعداد التنازلي */
+        .live-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bar-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 2px 10px var(--shadow);
+        }
+
+        .time-box, .countdown-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .countdown-box {
+            color: var(--accent-orange);
+        }
+
+        .timer-display {
+            background: rgba(0,0,0,0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 18px;
+            letter-spacing: 1px;
+            border: 1px dashed var(--accent-orange);
+        }
+
+        /* العناوين الرئيسية للأقسام */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-right: 4px solid var(--accent-purple);
+            padding-right: 12px;
+        }
+
+        /* شبكة الكروت - تثبيت عمودين دائماً بجانب بعضهما */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .show-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+            background-color: var(--bg-card-hover);
+        }
+
+        /* شارات التمييز لكل عرض */
+        .show-card.raw { border-top: 4px solid var(--accent-raw); }
+        .show-card.smackdown { border-top: 4px solid var(--accent-sd); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .live-badge {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-orange));
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        .show-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* تفاصيل المواعيد داخل الكرت */
+        .time-info {
+            background-color: var(--bg-body);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .time-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+        .time-item:last-child { margin-bottom: 0; }
+
+        /* تفاصيل الفيد والسيرفرات */
+        .feed-details {
+            margin-top: 15px;
+        }
+
+        .feed-block {
+            background-color: var(--bg-body);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .feed-block:last-child { margin-bottom: 0; }
+
+        .feed-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .raw .feed-title { color: var(--accent-raw); }
+        .smackdown .feed-title { color: var(--accent-sd); }
+
+        .feed-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            background: rgba(0,0,0,0.1);
+            padding: 10px;
+            border-radius: 6px;
+            color: var(--text-main);
+        }
+
+        .cw-key {
+            background-color: #272732;
+            color: #22c55e;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .cw-key:hover { background-color: #1f1f29; }
+
+        /* قسم الجداول والمواعيد */
+        .schedule-section {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--btn-bg);
+            color: var(--text-main);
+            border-bottom: 2px solid var(--accent-purple);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 15px;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .schedule-table th {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .schedule-content {
+            display: none;
+        }
+
+        .schedule-content.active {
+            display: block;
+        }
+    </style>
+
+    
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW Registered'))
+            .catch(err => console.log('SW Failed', err));
+        });
+      }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- الهيدر والتحكم في المود -->
+        <header>
+            <div class="logo-area">
+                <h1>مركز بث عروض المصارعة الحرة</h1>
+                <p>مواعيد الفيدات الرسمية والمنصات الرقمية أولاً بأول (عرض الديسكتوب الثابت)</p>
+            </div>
+            <button class="theme-toggle-btn" id="themeToggle">
+                <span id="themeIcon">☀️</span>
+                <span id="themeText">الوضع الفاتح</span>
+            </button>
+        </header>
+
+        <!-- شريط الوقت المباشر والعداد التنازلي -->
+        <div class="live-status-bar">
+            <div class="time-box">
+                <span>🕒 التوقيت الحالي:</span>
+                <span id="currentDateTime" style="color: var(--accent-sd);">جاري التحميل...</span>
+            </div>
+            <div class="countdown-box">
+                <span>⏳ متبقي على (<span id="nextShowName">...</span>):</span>
+                <div class="timer-display" id="countdownTimer">00يوم : 00ساعة : 00دقيقة : 00ثانية</div>
+            </div>
+        </div>
+
+        <!-- قسم عروض المصارعة (الفيدات الأسبوعية) -->
+        <section class="main-section">
+            <h2 class="section-title">🤼‍♂️ الفيدات الأسبوعية وعروض البث المباشر</h2>
+            
+            <div class="grid-layout">
+                
+                <!-- كرت عرض الرو RAW -->
+                <article class="show-card raw">
+                    <div class="card-header">
+                        <h3 class="show-title">عرض الرو الإسبوعي (WWE Raw)</h3>
+                        <span class="live-badge" id="rawBadge" style="display: none;">🟪 الليلة 🟧</span>
+                    </div>
+                    
+                    <div class="time-info">
+                        <div class="time-item">📆 <span>صباح يوم الثلاثاء</span></div>
+                        <div class="time-item">⏰ <span>03:00 ص بتوقيت مصر ومكة المكرمة</span></div>
+                    </div>
+
+                    <div class="feed-details">
+                        <!-- الفيد الفضائي -->
+                        <div class="feed-block">
+                            <div class="feed-title">🏆 الفيد الفضائي الرسمي (Satellite Feed)</div>
+                            <div class="feed-meta">
+                                <div>🛰 Sat: EUTELSAT (7°E)</div>
+                                <div>📡 Freq: 12735 V 7200</div>
+                                <div>🖥 Enc: ENC 21</div>
+                                <div class="cw-key" title="اضغط لنسخ الكود" onclick="copyText('123CAAF81422A3D9')">
+                                    <span>🔐 CW: 12 3C AA F8 14 22 A3 D9</span>
+                                    <small>(نسخ)</small>
+                                </div>
+                                <div style="margin-top: 5px; color: var(--text-muted)">🎤 التعليق: إنجليزي</div>
+                            </div>
+                        </div>
+                        
+                        <!-- البث الرقمي -->
+                        <div class="feed-block">
+                            <div class="feed-title">🏆 البث الرقمي الذكي (VIP Streaming)</div>
+                            <div class="feed-meta">
+                                <div>🖥 Platform: NetFlix Live (Vip Arabic Commentary)</div>
+                                <div>🔐 System: I-P-T-V</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- كرت عرض سماكداون SMACKDOWN -->
+                <article class="show-card smackdown">
+                    <div class="card-header">
+                        <h3 class="show-title">عرض سماكداون (WWE SmackDown)</h3>
+                        <span class="live-badge" id="sdBadge" style="display: none;">🟪 الليلة 🟧</span>
+                    </div>
+                    
+                    <div class="time-info">
+                        <div class="time-item">📆 <span>صباح يوم السبت</span></div>
+                        <div class="time-item">⏰ <span>03:00 ص بتوقيت مصر ومكة المكرمة</span></div>
+                    </div>
+
+                    <div class="feed-details">
+                        <!-- الفيد الفضائي -->
+                        <div class="feed-block">
+                            <div class="feed-title">🏆 الفيد الفضائي الرسمي (Satellite Feed)</div>
+                            <div class="feed-meta">
+                                <div>🛰 Sat: EUTELSAT (7°E)</div>
+                                <div>📡 Freq: 12735 V 7200</div>
+                                <div>🖥 Enc: ENC 21</div>
+                                <div class="cw-key" title="اضغط لنسخ الكود" onclick="copyText('123CAAF81422A3D9')">
+                                    <span>🔐 CW: 12 3C AA F8 14 22 A3 D9</span>
+                                    <small>(نسخ)</small>
+                                </div>
+                                <div style="margin-top: 5px; color: var(--text-muted)">🎤 التعليق: إنجليزي</div>
+                            </div>
+                        </div>
+                        
+                        <!-- البث الرقمي -->
+                        <div class="feed-block">
+                            <div class="feed-title">🏆 البث الرقمي الذكي (VIP Streaming)</div>
+                            <div class="feed-meta">
+                                <div>🖥 Platform: Netflix Live (WWE SMACKDOWN Netflix Vip)</div>
+                                <div>🔐 System: I-P-T-V</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- قسم المواعيد الدورية -->
+        <section class="schedule-section">
+            <h2 class="section-title">📅 جدول المواعيد الدورية والأحداث الكبرى</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'weekly')">مواعيد أسبوعية</button>
+                <button class="tab-btn" onclick="switchTab(event, 'monthly')">مواعيد شهرية</button>
+                <button class="tab-btn" onclick="switchTab(event, 'yearly')">مواعيد سنوية (الكبرى)</button>
+            </div>
+
+            <!-- جدول الأسبوعي -->
+            <div id="weekly" class="schedule-content active">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>العرض</th>
+                            <th>اليوم</th>
+                            <th>التوقيت (مصر/مكة)</th>
+                            <th>نوع البث الرئيسي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:600; color:var(--accent-raw)">WWE RAW</td>
+                            <td>صباح الثلاثاء</td>
+                            <td>03:00 صباحاً</td>
+                            <td>فيد يوتلست 7 + نتفليكس مباشر</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--accent-sd)">WWE SMACKDOWN</td>
+                            <td>صباح السبت</td>
+                            <td>03:00 صباحاً</td>
+                            <td>فيد يوتلست 7 + نتفليكس مباشر</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--accent-purple)">WWE NXT</td>
+                            <td>صباح الأربعاء</td>
+                            <td>03:00 صباحاً</td>
+                            <td>البث الرقمي / القنوات الناقلة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- جدول الشهري -->
+            <div id="monthly" class="schedule-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>الأحداث (PLE)</th>
+                            <th>التكرار الدراسي</th>
+                            <th>اليوم المعتاد</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:600;">العروض الشهرية الكبرى Premium Live Events</td>
+                            <td>مرة كل شهر تقريباً</td>
+                            <td>فجر يوم الأحد (غالباً)</td>
+                            <td>تضم أقوى النزاعات وتصفيات الحسابات بين العروض.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600;">NXT Stand & Deliver / عروض خاصة</td>
+                            <td>تتزامن مع الأحداث الضخمة</td>
+                            <td>السبت أو الأحد</td>
+                            <td>مخصصة لنجوم الصف الثاني والشباب.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- جدول السنوي -->
+            <div id="yearly" class="schedule-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>العرض السنوي الكبير</th>
+                            <th>الفترة التقريبية</th>
+                            <th>الأهمية لجمهور المصارعة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:900; color:var(--accent-orange)">WrestleMania (الحدث الأكبر للعام)</td>
+                            <td>شهر أبريل (April)</td>
+                            <td>أكبر مهرجان سنوي في تاريخ اللعبة ويقام على ليلتين متتاليتين.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:700; color:var(--accent-purple)">Royal Rumble</td>
+                            <td>شهر يناير (January)</td>
+                            <td>تحديد المتصدرين لـ WrestleMania عبر المعركة الملكية الشهيرة المكونة من 30 مصارعاً.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:700; color:var(--accent-sd)">SummerSlam</td>
+                            <td>شهر أغسطس (August)</td>
+                            <td>أكبر عروض الصيف ويشهد نزالات استثنائية وجماهيرية ضخمة.</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:700; color:var(--accent-raw)">Survivor Series</td>
+                            <td>شهر نوفمبر (November)</td>
+                            <td>عرض الإثارة والفرق التقليدية والـ WarGames الشهيرة.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        // سكريبت تبديل المود (Dark / Light)
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'الوضع الداكن';
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'الوضع الفاتح';
+            }
+        });
+
+        // سكريبت تبديل التابات لجداول المواعيد
+        function switchTab(event, tabId) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.schedule-content');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // سكريبت النسخ التلقائي لكود الـ CW عند الضغط
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('تم نسخ كود الـ CW بنجاح: ' + text);
+            }).catch(err => {
+                console.error('فشل النسخ: ', err);
+            });
+        }
+
+        // ----------------------------------------------------
+        // سكريبت الوقت الحالي والعداد التنازلي للعروض
+        // ----------------------------------------------------
+        function updateClockAndCountdown() {
+            const now = new Date();
+            
+            // 1. تحديث التاريخ والوقت الحالي
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('ar-EG', dateOptions);
+            const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('currentDateTime').innerText = `${dateStr} - ${timeStr}`;
+
+            // 2. حساب موعد العرض القادم
+            // دالة لحساب اليوم القادم بناءً على رقم اليوم (الثلاثاء = 2، السبت = 6) والساعة 3 صباحاً
+            function getNextShowDate(dayOfWeek, hour) {
+                const resultDate = new Date(now.getTime());
+                resultDate.setHours(hour, 0, 0, 0); // ضبط الساعة 3:00:00 صباحاً
+                
+                let daysToWait = (7 + dayOfWeek - now.getDay()) % 7;
+                
+                // لو إحنا في نفس اليوم بس الساعة عدت 3 الفجر، يبقى العرض الأسبوع الجاي
+                if (daysToWait === 0 && now.getHours() >= hour) {
+                    daysToWait = 7;
+                }
+                
+                resultDate.setDate(resultDate.getDate() + daysToWait);
+                return resultDate;
+            }
+
+            const nextRaw = getNextShowDate(2, 3); // الثلاثاء 3 صباحاً
+            const nextSD = getNextShowDate(6, 3);  // السبت 3 صباحاً
+
+            let nextShow, showName;
+            
+            // مقارنة عشان نعرف مين فيهم الأقرب في الوقت
+            if (nextRaw < nextSD) {
+                nextShow = nextRaw;
+                showName = "الرو RAW";
+            } else {
+                nextShow = nextSD;
+                showName = "سماكداون SD";
+            }
+
+            document.getElementById('nextShowName').innerText = showName;
+
+            // 3. حساب الفارق الزمني (العداد التنازلي)
+            const diff = nextShow - now;
+            
+            if (diff <= 0) {
+                 document.getElementById('countdownTimer').innerText = "🔥 العرض بدأ الآن!";
+                 return;
+            }
+
+            // تحويل الميلي ثانية لأيام وساعات ودقائق وثواني
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            // عرض العداد في الشاشة
+            document.getElementById('countdownTimer').innerText = 
+                `${d} يوم : ${h} ساعة : ${m} دقيقة : ${s} ثانية`;
+                
+            // إظهار شارة "الليلة" لو العرض متبقي عليه أقل من 24 ساعة
+            if(d === 0) {
+                if(showName === "الرو RAW") {
+                    document.getElementById('rawBadge').style.display = 'inline-block';
+                    document.getElementById('sdBadge').style.display = 'none';
+                } else {
+                    document.getElementById('sdBadge').style.display = 'inline-block';
+                    document.getElementById('rawBadge').style.display = 'none';
+                }
+            } else {
+                document.getElementById('rawBadge').style.display = 'none';
+                document.getElementById('sdBadge').style.display = 'none';
+            }
+        }
+
+        // تشغيل العداد وتحديثه كل ثانية (1000 ميلي ثانية)
+        setInterval(updateClockAndCountdown, 1000);
+        updateClockAndCountdown(); // تشغيل فوري أول ما الصفحة تفتح
+    </script>
+</body>
+</html>
